@@ -1,0 +1,28 @@
+version: 0.2
+
+env:
+  parameter-store:
+    USERNAME: /myapp/docker-credentials/username
+    PASSWORD: /myapp/docker-credentials/password
+    KEY: /myapp/api/key
+
+phases:
+  pre_build:
+    commands:
+      - echo "Authenticating with Docker Hub"
+      - echo "$PASSWORD" | docker login --username "$USERNAME" --password-stdin
+
+  build:
+    commands:
+      - docker build . -t topnuch/netflix:latest --build-arg TMDB_V3_API_KEY="$KEY"
+
+  post_build:
+    commands:
+      - docker push topnuch/netflix:latest
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: "./"
+  name: build-artifact-name
+  discard-paths: no
