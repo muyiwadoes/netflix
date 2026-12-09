@@ -152,7 +152,6 @@ The GitHub connection is managed by AWS. Do not create or commit personal access
 
 # **DockerHub Repository**
 
-![](https://miro.medium.com/v2/resize:fit:802/1*YMxMt339Ovym9DYCTbV88w.png)
 
 * Just for Test
 
